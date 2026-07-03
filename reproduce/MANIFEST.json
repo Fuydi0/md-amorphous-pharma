@@ -1,0 +1,377 @@
+{
+  "provenance": {
+    "potential": "MACE-OFF medium",
+    "cutoff_A": 5.0,
+    "dtype": {
+      "MD": "float32",
+      "e_IS / EoS B0": "float64"
+    },
+    "acceleration": "cuEquivariance (cu13); float64 path exact vs non-cueq (1e-6 meV/atom), float32 gap 0.15 meV/atom (benign)",
+    "seeds": {
+      "default": 1234,
+      "seed_scatter_and_phase5": "1001-1008"
+    },
+    "stack": {
+      "python": "3.11",
+      "torch": "2.12.1+cu130",
+      "mace-torch": "0.3.16",
+      "ase": "3.29.0"
+    },
+    "hardware": "RTX 4080 SUPER 16 GB VRAM, Ryzen 9800X3D (8c), 32 GB RAM; WSL2 Ubuntu 24.04",
+    "note": "Absolute densities carry MACE's ~1-7% over-densification (cutoff 5 A). All Phase-5 claims are paired same-seed differences in reduced strain, where this bias cancels."
+  },
+  "n_hashed_files": 57,
+  "n_trajectories": 40,
+  "files": {
+    "runs/phase0/phase0_result.json": {
+      "sha256": "0b68b940148eddf5c4508c7b12eb2517c055ca5ff5f21875c44eb9a437c52194",
+      "bytes": 624
+    },
+    "runs/phase1/paracetamol_phase1_result.json": {
+      "sha256": "88925bdf2664af95000b032d003bbec8c7cf9b14479287323750cf6d99bd627c",
+      "bytes": 1635
+    },
+    "runs/phase2/phase2_result.json": {
+      "sha256": "34b4ddf8911f261192ac8240a7d5e5e2a73cc6d4e5ffac6dd228c3323bad9339",
+      "bytes": 1171
+    },
+    "runs/phase2_smoke/phase2_result.json": {
+      "sha256": "de07f877fa050776dd026ae0e0e296c8e1416e555176315e807507963ceee1a0",
+      "bytes": 1149
+    },
+    "runs/phase2p5/phase2p5_result.json": {
+      "sha256": "bada72cecff361a3d90d03feaf15cf07521c1f0a930e4f357f48819c9707fc06",
+      "bytes": 876
+    },
+    "runs/phase2p5_smoke/phase2p5_result.json": {
+      "sha256": "ce6b78820c10db98fe610f1cddca433898cc54eabdbced435c63d68d5bff598a",
+      "bytes": 876
+    },
+    "runs/phase3/sorbitol_phase3a_result.json": {
+      "sha256": "99afce399b965cd4b34159e1c65179952a10553afff20f11e15a6daae6b4cc47",
+      "bytes": 615
+    },
+    "runs/phase3/sorbitol_phase3b_result.json": {
+      "sha256": "caba888715203a4c5b7ff09af51a4c857f6dd68a7823697b11d947de6b980c53",
+      "bytes": 439
+    },
+    "runs/phase3_smoke/sorbitol_phase3a_result.json": {
+      "sha256": "e7d8521c262c9f5dd680f5239d25f415a1d1f3d5e86b047b424be1ce66f748ef",
+      "bytes": 612
+    },
+    "runs/phase3_smoke/sorbitol_phase3b_result.json": {
+      "sha256": "c806fb9c920a14e8510c42136a8fea80b106f10d641a83d3a0efae9667e56f14",
+      "bytes": 412
+    },
+    "runs/phase3c/sorbitol_ladder.json": {
+      "sha256": "f48d9824654919080e33a89683c98e2d24dee12557ae9716ff4e6a9ea5f7f7c4",
+      "bytes": 3479
+    },
+    "runs/phase3c/sorbitol_tg_extrapolation.json": {
+      "sha256": "f83d7ed4bfdc0eafde9b5baf492af6d23c4df9c15550dfc0733008116e8871d1",
+      "bytes": 2690
+    },
+    "runs/phase3e/sorbitol_seed_scatter.json": {
+      "sha256": "48fd44ec2daf072975db6054d8ec55496b66d79fff7afa586a7f8c2d53c792d6",
+      "bytes": 2216
+    },
+    "runs/phase4/characterization.json": {
+      "sha256": "e6ad274c818b0fb6ad37bd2422f02cf8ebf045e436a48c1cdb04c8958cb58809",
+      "bytes": 48267
+    },
+    "runs/phase4/validation_report.json": {
+      "sha256": "fc657463e321cced034349efad21742b3aff7193dab14c9254e95d0cf09d9e1d",
+      "bytes": 5241
+    },
+    "runs/phase4p5/eos_permit.json": {
+      "sha256": "5208231a95d7dfde0f18fed4244288a7eb1d31c5d48b3b92c2e93486f289b2b7",
+      "bytes": 5224
+    },
+    "runs/phase4p5/sorbitol_v0.json": {
+      "sha256": "f2dd369f43435f14f8799ce8bff4c408971b1512c634d718c49ba454aabae97c",
+      "bytes": 725
+    },
+    "runs/phase5/_resume/seed1001/cursor.json": {
+      "sha256": "9ca7297a066d4bb45c0c60f81db1cc2ef992a2b264380aba0d3163cbe9ac5535",
+      "bytes": 613
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa.json": {
+      "sha256": "00333191cff5c0ac3546015a90c7e3f2392647505b1fddd2e790dc722a66d8a4",
+      "bytes": 3561
+    },
+    "runs/phase5/smoke_seed1001_p0.8GPa.json": {
+      "sha256": "a515fd90ef9ca5b05166a7292f2582cacd883d6ac9317167018344000ce9db2a",
+      "bytes": 4768
+    },
+    "figures/concepts/rdf_concept_schematic.png": {
+      "sha256": "c7001f1b36e4162b562394794b09daa74ae06481709eb4604b494c81401c8f80",
+      "bytes": 166039
+    },
+    "figures/phase2/phase2_paracetamol_TPV.png": {
+      "sha256": "1b8f029819689c3bacf30d91e348582a6a77a100bf52e6a08304ec78f0d46bdb",
+      "bytes": 75029
+    },
+    "figures/phase2/phase2p5_mtk_density.png": {
+      "sha256": "c2cf2fa254703f9a0fce1fc9cf3c5d1b2c43d07f24883605870a8bce56ab6a19",
+      "bytes": 79793
+    },
+    "figures/phase3/phase3_rdf_boxsize.png": {
+      "sha256": "0eb75d2e4b3df6b6144c06671145ad8496c1683898aed86836ed049d68c4eefc",
+      "bytes": 98492
+    },
+    "figures/phase3/phase3_study_curves.png": {
+      "sha256": "d4689350caf2a1f4fd29dbb25655f9021d43f0faed39020a26903d4f18290ba9",
+      "bytes": 214867
+    },
+    "figures/phase3/phase3_study_derived.png": {
+      "sha256": "195f986dbb6b4061642e83a5acb89889f829bd8710f64c305ca2b68c9fb36126",
+      "bytes": 169026
+    },
+    "figures/phase3/phase3a_equil_criterion.png": {
+      "sha256": "9dbf0f178ac48a4b557e59c28855f211a04d8ceea7d0fa8c33602b9067c9819a",
+      "bytes": 94459
+    },
+    "figures/phase3/phase3a_equil_timeline.png": {
+      "sha256": "eca6144cecd48ef5422e63c8eb23c127782e2fbca097354f9ae55c993317a931",
+      "bytes": 184007
+    },
+    "figures/phase3/phase3a_sorbitol_melt.png": {
+      "sha256": "2c037cb5954b7b754611040342a99aab9e9d2181c9f235fd7a886887e35754b3",
+      "bytes": 99977
+    },
+    "figures/phase3/phase3b_sorbitol_quench_Tg.png": {
+      "sha256": "09c71f1664b749be2d46ca8fb838998d61c4a1d0127f6c423730f1d9952782c2",
+      "bytes": 75124
+    },
+    "figures/phase3/phase3c_sorbitol_energy_curves.png": {
+      "sha256": "4426d34731bf8f738a676a08a186bd5346469518ab04b3bafc3a9c6ae9976d39",
+      "bytes": 94826
+    },
+    "figures/phase3/phase3c_sorbitol_tg_vs_rate.png": {
+      "sha256": "cb36a17e9b859a27dadb5838d1136bd48488d1b35f12e0602f57bbeaa5ad611a",
+      "bytes": 80378
+    },
+    "figures/phase3/phase3d_sorbitol_tg_vs_rate.png": {
+      "sha256": "ef58b615b65eeb0c069825f6b378c204306a48ee747d517f8a6703e24a946d13",
+      "bytes": 91189
+    },
+    "figures/phase3/phase3e_sorbitol_seed_scatter.png": {
+      "sha256": "71acd2714928c2b6ba49bff9084499f5f0523119b52b1b55849a7dcc1e9c5324",
+      "bytes": 35334
+    },
+    "figures/phase4/phase45_fig1_raideur_volume.png": {
+      "sha256": "243932cf17d6123a093f9e112526333c872f539ab28537b6c43e4f8eee871206",
+      "bytes": 244155
+    },
+    "figures/phase4/phase4_characterization.png": {
+      "sha256": "b1003a346d7ae2827d0bc2e5d423ea66ebffe8eeb5cf6e5cee696f2d772512ad",
+      "bytes": 219398
+    },
+    "figures/phase4/phase4_fig1_validation_scorecard.png": {
+      "sha256": "a62b9eec810cc2c38e44686a77dbd0c4a1860776aeb60c5a7582e8c1dfaaff41",
+      "bytes": 176058
+    },
+    "figures/phase4/phase4_fig2_gr_annotated.png": {
+      "sha256": "8785c4e0cdf6854c35a36fb33f73de3e084ad21715cd165dabe08346be3c038c",
+      "bytes": 192765
+    },
+    "figures/phase4/phase4_fig3_sq_finite_size.png": {
+      "sha256": "e94092385b293dd630b89999128ea3dea9ffbafc70835b56410ab74b1a1da5af",
+      "bytes": 164764
+    },
+    "figures/phase4/phase4_fig4_steinhardt_discriminator.png": {
+      "sha256": "805867337e3876a439a9ffe2dd9ee0364e181bec13a509b1f56d327e4c65b5af",
+      "bytes": 107016
+    },
+    "figures/phase4/phase4_fig5_density_overdensification.png": {
+      "sha256": "44e45e7f80725b6b838c5e832914be8ebe72650cc438401cb9c5c376f7f7fa6f",
+      "bytes": 65284
+    },
+    "figures/phase4/phase4_fig6_dynamics_frozen.png": {
+      "sha256": "1d3414f1c1d34c238c4986c7578cb158ad1d2679f3ec59db19d26ef721887333",
+      "bytes": 137135
+    },
+    "figures/phase4/phase4_fig7_capabilities_map.png": {
+      "sha256": "08c7f31f3372e953d5655d2a4d5479d6f6864a0d73a71e18bb487ebb4a8fd461",
+      "bytes": 137863
+    },
+    "figures/phase4/phase4p5_eos_permit.png": {
+      "sha256": "ac8668c489b0d86a25c35c0ec9a961c90236fb065fc0e3eba2ae79095dcd803e",
+      "bytes": 107139
+    },
+    "figures/phase5/phase5_eis_dose_response.png": {
+      "sha256": "86ea873e4bc7e37e521f3bf521294301aa546e3437b95ee29be6ff8a80abeb6b",
+      "bytes": 178583
+    },
+    "figures/phase5/phase5_fig2_protocole_fork.png": {
+      "sha256": "06cdc40c719017ba70af235b2b57313d6335da05e359dcd014f2f4621feec963",
+      "bytes": 152724
+    },
+    "figures/phase5/phase5_fig3_dense_pas_profond.png": {
+      "sha256": "1020abf97ae8a8363c7b89a565c7fb44e1b67acd28121ac551856b77fe28c537",
+      "bytes": 131294
+    },
+    "figures/phase5/phase5_probe_deepening.png": {
+      "sha256": "af81a95afc192de915913c5292d7cae168057786c265570b454fa5448e95cc9f",
+      "bytes": 110745
+    },
+    "figures/synthese/capability_frontier.png": {
+      "sha256": "9acd26d56ddd0b828fc64fd37589e7f8205a229609b7b501c24239579734a9b5",
+      "bytes": 195856
+    },
+    "figures/synthese/paired_differential_explainer.png": {
+      "sha256": "3bc478d023ecdf7f62e5d641e1f3989fe194c7881ba5336d25920ccce4e11629",
+      "bytes": 132540
+    },
+    "figures/synthese/tg_rate_seedscatter_fused.png": {
+      "sha256": "fef5d50fbc65418e5d11c69f1fda5ce2af1fe78d580d9a86c66ebc7ec03a19c3",
+      "bytes": 126476
+    },
+    "environment.yml": {
+      "sha256": "d19ccf4148c1e7803fc045a023169573ae3650e701f1db8c9c68d36ea7aa9893",
+      "bytes": 746
+    },
+    "CLAUDE.md": {
+      "sha256": "16aee13f303d22d363c516c6bd5b7f7f7b6db69817e47f563522f2ea990b5052",
+      "bytes": 10957
+    },
+    "PLAN_phases4-7.md": {
+      "sha256": "bf83585856ef0c3c591469fc62c1a02feea04e31fdb40fbf86aeecafaa5b5fe2",
+      "bytes": 21767
+    },
+    "docs/hypotheses.json": {
+      "sha256": "8cf345973a083a1133457f412e43709fbbab3dc33c53ea8cc6c62469a82fb664",
+      "bytes": 9992
+    },
+    "docs/benchmark.md": {
+      "sha256": "2f75c4ceb8ccf8c279b0306ffdb0fb5e1625e807a610b606e1371faea59b5742",
+      "bytes": 3160
+    },
+    "runs/phase5/PREREGISTRATION.md": {
+      "sha256": "05caa60e58beecae3ff33ae1c518986ec5d53838a2feeb9e04de5030b369c0e4",
+      "bytes": 25332
+    }
+  },
+  "trajectories_by_size_only": {
+    "runs/phase1/paracetamol_opt.traj": {
+      "bytes": 49888
+    },
+    "runs/phase2/npt.traj": {
+      "bytes": 2319215
+    },
+    "runs/phase2/nvt.traj": {
+      "bytes": 1406072
+    },
+    "runs/phase2_smoke/npt.traj": {
+      "bytes": 117093
+    },
+    "runs/phase2_smoke/nvt.traj": {
+      "bytes": 117040
+    },
+    "runs/phase2p5/mtk_npt.traj": {
+      "bytes": 3686800
+    },
+    "runs/phase2p5_smoke/mtk_npt.traj": {
+      "bytes": 71509
+    },
+    "runs/phase3/sorbitol_equil_npt.traj": {
+      "bytes": 6994857
+    },
+    "runs/phase3/sorbitol_melt_npt.traj": {
+      "bytes": 4679006
+    },
+    "runs/phase3/sorbitol_melt_nvt.traj": {
+      "bytes": 2362879
+    },
+    "runs/phase3/sorbitol_quench.traj": {
+      "bytes": 0
+    },
+    "runs/phase3_smoke/sorbitol_melt_npt.traj": {
+      "bytes": 119721
+    },
+    "runs/phase3_smoke/sorbitol_melt_nvt.traj": {
+      "bytes": 119797
+    },
+    "runs/phase3_smoke/sorbitol_quench.traj": {
+      "bytes": 0
+    },
+    "runs/phase3c/sorbitol_quench_r10.traj": {
+      "bytes": 1045955
+    },
+    "runs/phase3c/sorbitol_quench_r100.traj": {
+      "bytes": 1045917
+    },
+    "runs/phase3c/sorbitol_quench_r20.traj": {
+      "bytes": 1045934
+    },
+    "runs/phase3c/sorbitol_quench_r200.traj": {
+      "bytes": 1045948
+    },
+    "runs/phase3c/sorbitol_quench_r5.traj": {
+      "bytes": 1045931
+    },
+    "runs/phase3c/sorbitol_quench_r50.traj": {
+      "bytes": 1045916
+    },
+    "runs/phase3e/sorbitol_seed1001.traj": {
+      "bytes": 1045931
+    },
+    "runs/phase3e/sorbitol_seed1002.traj": {
+      "bytes": 1045914
+    },
+    "runs/phase3e/sorbitol_seed1003.traj": {
+      "bytes": 1046010
+    },
+    "runs/phase3e/sorbitol_seed1004.traj": {
+      "bytes": 1045947
+    },
+    "runs/phase3e/sorbitol_seed1005.traj": {
+      "bytes": 1045892
+    },
+    "runs/phase3e/sorbitol_seed1006.traj": {
+      "bytes": 1045919
+    },
+    "runs/phase3e/sorbitol_seed1007.traj": {
+      "bytes": 1045902
+    },
+    "runs/phase3e/sorbitol_seed1008.traj": {
+      "bytes": 1045863
+    },
+    "runs/phase5/_resume/seed1001/forkpoint.traj": {
+      "bytes": 32439
+    },
+    "runs/phase5/_resume/seed1001/live_parent.traj": {
+      "bytes": 32439
+    },
+    "runs/phase5/_resume/seed1001/live_reference.traj": {
+      "bytes": 32436
+    },
+    "runs/phase5/_resume/seed1001/live_treated.traj": {
+      "bytes": 32439
+    },
+    "runs/phase5/core_seed1001_treated_sample.traj": {
+      "bytes": 322235
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa_ck0.traj": {
+      "bytes": 119741
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa_ck100.traj": {
+      "bytes": 119726
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa_ck150.traj": {
+      "bytes": 119718
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa_ck200.traj": {
+      "bytes": 119745
+    },
+    "runs/phase5/probe_seed1001_p0.8GPa_ck50.traj": {
+      "bytes": 119731
+    },
+    "runs/phase5/smoke_seed1001_p0.8GPa_reference.traj": {
+      "bytes": 119723
+    },
+    "runs/phase5/smoke_seed1001_p0.8GPa_treated.traj": {
+      "bytes": 119727
+    }
+  }
+}

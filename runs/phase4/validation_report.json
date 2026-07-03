@@ -1,0 +1,190 @@
+{
+  "n_gates": 20,
+  "n_pass": 20,
+  "n_fail": 0,
+  "gates": [
+    {
+      "name": "trajutils: split-molecule COM (MIC)",
+      "passed": true,
+      "detail": "split-molecule COM x=0.000 (near face, MIC correct)",
+      "values": {
+        "com_x": 9.43689570931383e-16
+      }
+    },
+    {
+      "name": "trajutils: time-unwrap continuity",
+      "passed": true,
+      "detail": "unwrapped drift 57.00 A == expected 57.00 A",
+      "values": {
+        "drift": 57.0
+      }
+    },
+    {
+      "name": "MSD: free particle slope-1 + D",
+      "passed": true,
+      "detail": "D_rec=0.1328 A2/ps vs true 0.1250 (rel 6%), slope=1.02",
+      "values": {
+        "D_rec_A2_ps": 0.13280655251740536,
+        "D_true_A2_ps": 0.125
+      }
+    },
+    {
+      "name": "MSD: crystal arrested (D~0)",
+      "passed": true,
+      "detail": "crystal D=None (no diffusive regime (sub-diffusive/arrested)); plateau MSD_end=1.15 A2",
+      "values": {
+        "D": null,
+        "msd_end_A2": 1.1517745728731255
+      }
+    },
+    {
+      "name": "MSD: liquid grows vs crystal arrested",
+      "passed": true,
+      "detail": "liquid MSD grows x3.3 (mobile), crystal x0.80 (arrested)",
+      "values": {
+        "liq_growth": 3.2531535533920244,
+        "cry_growth": 0.7982138219947891
+      }
+    },
+    {
+      "name": "Steinhardt: FCC positive control",
+      "passed": true,
+      "detail": "FCC q6=0.575+/-0.000, classified crystalline",
+      "values": {
+        "q6_mean": 0.5745242270641029,
+        "q6_std": 4.0678118880392896e-08
+      }
+    },
+    {
+      "name": "Steinhardt: glass amorphous",
+      "passed": true,
+      "detail": "glass q6=0.315+/-0.073, classified amorphous",
+      "values": {
+        "q6_mean": 0.31518045347183943,
+        "q6_std": 0.07295427734413097
+      }
+    },
+    {
+      "name": "g(r): glass recovers to 1 by ~3A",
+      "passed": true,
+      "detail": "g(2.8-3.2A)=1.01 ~1, max far peak 1.13",
+      "values": {
+        "g_3A": 1.0117775743657893
+      }
+    },
+    {
+      "name": "S(q): finite-size q_min guard",
+      "passed": true,
+      "detail": "q_min=0.420 A^-1 (L=14.9 A), blind spot masked",
+      "values": {
+        "q_min": 0.4203633780706889
+      }
+    },
+    {
+      "name": "free vol: Voronoi tiles box",
+      "passed": true,
+      "detail": "sum(cells)=3339.4 A3 == box 3339.4 A3 (rel 1.1e-08)",
+      "values": {
+        "rel_err": 1.0504900615010197e-08,
+        "mean_cell": 208.7108328809631
+      }
+    },
+    {
+      "name": "free vol: probe cavities physical",
+      "passed": true,
+      "detail": "cavity_fraction=0.0005, n_cavities=6",
+      "values": {
+        "cavity_fraction": 0.00045406984778789016
+      }
+    },
+    {
+      "name": "H-bond: sorbitol 6-OH topology",
+      "passed": true,
+      "detail": "96 donors, 96 acceptors (16 mol); 4.7 H-bonds/mol",
+      "values": {
+        "donors": 96,
+        "hb_per_mol": 4.6875
+      }
+    },
+    {
+      "name": "H-bond: lifetime correlation runs",
+      "passed": true,
+      "detail": "C(0)=1, 291 pairs, <h>=0.20, tau_1e=2.3016227445372994",
+      "values": {
+        "n_pairs": 291,
+        "mean_h": 0.20128865979381444
+      }
+    },
+    {
+      "name": "stats: block-average SEM inflation",
+      "passed": true,
+      "detail": "AR(1) phi=0.9: sem_plateau/sem_naive=4.3 (>1)",
+      "values": {
+        "sem_ratio": 4.327741726356652
+      }
+    },
+    {
+      "name": "stats: autocorrelation time",
+      "passed": true,
+      "detail": "tau_int: white=1.08 (~1), AR(1)phi.9=22.3 (large)",
+      "values": {
+        "tau_white": 1.077115432430215,
+        "tau_ar1": 22.25714582557958
+      }
+    },
+    {
+      "name": "stats: paired difference",
+      "passed": true,
+      "detail": "mean_delta=0.451 (~0.5), p=2.6e-07, snr=13.6",
+      "values": {
+        "mean_delta": 0.4513970772044229,
+        "p": 2.5535950591816485e-07
+      }
+    },
+    {
+      "name": "stats: power analysis n_pairs",
+      "passed": true,
+      "detail": "n(eff=sigma)=10 (~10), n(eff=sigma/2)=34 (>10)",
+      "values": {
+        "n_equal": 10,
+        "n_small": 34
+      }
+    },
+    {
+      "name": "KWW: recover tau, beta",
+      "passed": true,
+      "detail": "KWW recovered tau=5.00 (5.0), beta=0.60 (0.6)",
+      "values": {
+        "tau": 5.000000000000018,
+        "beta": 0.6000000000000008
+      }
+    },
+    {
+      "name": "DeltaCp: reproduce ~0.89 J/g/K",
+      "passed": true,
+      "detail": "DeltaCp=0.89+/-0.10 J/g/K over 3 reliable rates (anchor ~0.89)",
+      "values": {
+        "delta_cp_mean": 0.8855338213581069,
+        "delta_cp_std": 0.096202591004347,
+        "per_rate": [
+          0.9873280016333231,
+          0.796121835887365,
+          0.8731516265536327
+        ]
+      }
+    },
+    {
+      "name": "e_IS: FIRE vs LBFGS + f32/f64 (GPU)",
+      "passed": true,
+      "detail": "LBFGS conv 3/3 (269 steps); FIRE agrees to 0.001 meV/atom (1342 steps); f32-f64 gap 0.945 meV/atom; <e_IS>=-721016.22+/-1.23 meV/atom",
+      "values": {
+        "fire_lbfgs_meV": 0.0010180501703871414,
+        "f32_f64_meV": 0.9447597893768034,
+        "lbfgs_steps": 269,
+        "fire_steps": 1342,
+        "e_is_mean_meV_atom": -721016.2193234087,
+        "e_is_sem_meV_atom": 1.233604563342376
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+=== Environment ===
+  python                : 3.11.15
+  platform              : Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+  torch                 : 2.12.1+cu130
+  torch_cuda_build      : 13.0
+  cuda_available        : True
+  gpu_name              : NVIDIA GeForce RTX 4080 SUPER
+  gpu_total_gb          : 15.99
+  gpu_free_gb           : 14.68
+  gpu_compute_capability: 8.9
+
+Seed-scatter at 20 K/ps, 8 seeds: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+  seed 1001: Tg_E=202  Tg_rho=259  glass_rho=1.4628  (5676 s)
+  seed 1002: Tg_E=343  Tg_rho=216  glass_rho=1.4981  (8767 s)
+  seed 1003: Tg_E=413  Tg_rho=312  glass_rho=1.4571  (6519 s)
+  seed 1004: Tg_E=358  Tg_rho=390  glass_rho=1.5169  (7672 s)
+  seed 1005: Tg_E=482  Tg_rho=250  glass_rho=1.5245  (8300 s)
+  seed 1006: Tg_E=240  Tg_rho=307  glass_rho=1.4902  (6583 s)
+  seed 1007: Tg_E=411  Tg_rho=415  glass_rho=1.4731  (5481 s)
+  seed 1008: Tg_E=283  Tg_rho=259  glass_rho=1.4805  (5837 s)
+
+=== Tg scatter across seeds (the per-quench noise) ===
+  ENERGY : mean 341 +/- 95 K (n=8, range 202-482 = 280 K spread)
+  DENSITY: mean 301 +/- 70 K (n=8, range 216-415 = 199 K spread)
+
+Plot -> figures/phase3e_sorbitol_seed_scatter.png
+Saved -> runs/phase3e/sorbitol_seed_scatter.json

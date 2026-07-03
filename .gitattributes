@@ -1,0 +1,13 @@
+# WSL2/bash scripts must keep LF endings even in the Windows working copy,
+# otherwise bash fails with "bad interpreter: /bin/bash^M".
+*.sh text eol=lf
+
+# Let Git normalize text files to LF in the repository.
+* text=auto
+
+# Binary assets — never apply end-of-line conversion.
+*.traj binary
+*.png  binary
+*.gif  binary
+*.mp4  binary
+*.cif  text

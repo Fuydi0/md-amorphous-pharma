@@ -1,0 +1,36 @@
+# Simulation trajectories — large binary, regenerable from the saved run config.
+# The small JSON/CSV/XYZ/log result files under runs/ ARE kept on purpose: the
+# "executable paper" (analysis/regenerate_results.py), the Atlas (docs/hypotheses.json),
+# and the reproduce capsule read them live so they regenerate on a fresh clone.
+# Only the heavy trajectories are excluded.
+runs/**/*.traj
+
+# Downloaded MACE / MACE-OFF model weights (cached, not source)
+*.model
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# Conda / virtualenv
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local secrets / scratch
+.env
+scratch/

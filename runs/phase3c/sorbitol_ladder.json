@@ -1,0 +1,132 @@
+{
+  "phase": "3c",
+  "name": "sorbitol",
+  "seed": 1234,
+  "model": "medium",
+  "dtype": "float32",
+  "t_start_K": 500.0,
+  "t_end_K": 150.0,
+  "dT": 10.0,
+  "pressure_bar": 1.0,
+  "timestep_fs": 0.5,
+  "rates_K_per_ps": [
+    200.0,
+    100.0,
+    50.0,
+    20.0,
+    10.0,
+    5.0
+  ],
+  "rate_exp_K_per_ps": 1.6666666666666665e-13,
+  "rate_exp_K_min": 10.0,
+  "tg_exp_K": 270.0,
+  "n_atoms": 416,
+  "per_rate": [
+    {
+      "rate_K_per_ps": 200.0,
+      "tag": "r200",
+      "tg_energy_K": 452.8923274674444,
+      "tg_density_K": 419.6005606960198,
+      "liquid_density": 1.3380658459978105,
+      "glass_density": 1.4085999977949617,
+      "n_T_points": 36,
+      "seg_steps": 100,
+      "wall_s": 513.0948888360001
+    },
+    {
+      "rate_K_per_ps": 100.0,
+      "tag": "r100",
+      "tg_energy_K": 470.57016563043163,
+      "tg_density_K": 449.6075129208724,
+      "liquid_density": 1.3397996487454402,
+      "glass_density": 1.4320439894876515,
+      "n_T_points": 36,
+      "seg_steps": 200,
+      "wall_s": 1030.102728999
+    },
+    {
+      "rate_K_per_ps": 50.0,
+      "tag": "r50",
+      "tg_energy_K": 971.8516268798616,
+      "tg_density_K": 291.5457404543027,
+      "liquid_density": 1.3381470557246886,
+      "glass_density": 1.4568410486641945,
+      "n_T_points": 36,
+      "seg_steps": 400,
+      "wall_s": 2112.712417881
+    },
+    {
+      "rate_K_per_ps": 20.0,
+      "tag": "r20",
+      "tg_energy_K": 404.4215670255067,
+      "tg_density_K": 404.15022470146357,
+      "liquid_density": 1.3343567689855669,
+      "glass_density": 1.4894712354352955,
+      "n_T_points": 36,
+      "seg_steps": 1000,
+      "wall_s": 6225.684118413001
+    },
+    {
+      "rate_K_per_ps": 10.0,
+      "tag": "r10",
+      "tg_energy_K": 380.16690366747923,
+      "tg_density_K": 356.56792522295916,
+      "liquid_density": 1.325391877910193,
+      "glass_density": 1.4720549198900212,
+      "n_T_points": 36,
+      "seg_steps": 2000,
+      "wall_s": 11333.588006686
+    },
+    {
+      "rate_K_per_ps": 5.0,
+      "tag": "r5",
+      "tg_energy_K": 374.5208141336644,
+      "tg_density_K": 324.42786526109677,
+      "liquid_density": 1.3506944813112844,
+      "glass_density": 1.5396795812731252,
+      "n_T_points": 36,
+      "seg_steps": 4000,
+      "wall_s": 50108.550697169005
+    }
+  ],
+  "analysis_energy": {
+    "n_rates": 6,
+    "rate_exp_K_per_ps": 1.6666666666666665e-13,
+    "linear_fit": {
+      "intercept_K": 331.1774581449894,
+      "slope_K_per_decade": 118.59540621493908,
+      "r2": 0.09904682370024676
+    },
+    "vft_fit": {
+      "T0_K": 124.52081413366437,
+      "B_K": 2448.190502914778,
+      "lnK": 11.043113814553353,
+      "rmse_K": 210.5739164127156
+    },
+    "tg_extrap_linear_K": -1184.2525800701906,
+    "tg_extrap_vft_K": 185.02091030680927,
+    "tg_exp_K": 270.0,
+    "resid_linear_K": -1454.2525800701906,
+    "resid_vft_K": -84.97908969319073
+  },
+  "analysis_density": {
+    "n_rates": 6,
+    "rate_exp_K_per_ps": 1.6666666666666665e-13,
+    "linear_fit": {
+      "intercept_K": 293.49595887267685,
+      "slope_K_per_decade": 53.880452891183694,
+      "r2": 0.2960395252814072
+    },
+    "vft_fit": {
+      "T0_K": 41.54574045430269,
+      "B_K": 5181.962387672645,
+      "lnK": 19.485984117896106,
+      "rmse_K": 46.82793821709701
+    },
+    "tg_extrap_linear_K": -394.99661761003904,
+    "tg_extrap_vft_K": 147.49735095059486,
+    "tg_exp_K": 270.0,
+    "resid_linear_K": -664.996617610039,
+    "resid_vft_K": -122.50264904940514
+  }
+}

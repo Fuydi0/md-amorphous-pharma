@@ -1,0 +1,8 @@
+tolerance 2.0
+seed 1234
+filetype xyz
+output packed.xyz
+structure molecule.xyz
+  number 16
+  inside box 0. 0. 0. 16.145 16.145 16.145
+end structure

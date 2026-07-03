@@ -1,0 +1,24 @@
+{
+  "system": "Gamma-D-sorbitol COD 2300046",
+  "supercell": [
+    1,
+    1,
+    3
+  ],
+  "n_atoms": 936,
+  "dtype": "float32",
+  "perp_widths_A": [
+    24.3,
+    20.57,
+    14.6
+  ],
+  "V_ref_per_cell_A3": 2433.300640059404,
+  "rho_ref_g_cm3": 1.4918192246064712,
+  "V0_mace_per_cell_A3": 2310.0332113435684,
+  "rho_mace_g_cm3": 1.5714253181565754,
+  "dV_vs_RT_pct": -5.06585280447821,
+  "converged": true,
+  "fmax_final_eV_A": 0.0028945792000740767,
+  "min_contact_A": 0.9638377672721258,
+  "note": "dV is vs a ROOM-TEMPERATURE CIF; subtract ~2-4% thermal contraction to isolate the MACE bias. B0 is validated on paracetamol (transfers); Phase 5 uses reduced strain relative to this V0, so the absolute bias is harmless."
+}

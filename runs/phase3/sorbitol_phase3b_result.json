@@ -1,0 +1,19 @@
+{
+  "phase": "3b",
+  "name": "sorbitol",
+  "seed": 1234,
+  "model": "medium",
+  "dtype": "float32",
+  "t_start_K": 500.0,
+  "t_end_K": 150.0,
+  "dT": 10.0,
+  "rate_K_per_ps": 40.0,
+  "pressure_bar": 1.0,
+  "timestep_fs": 0.5,
+  "n_atoms": 416,
+  "liquid_density": 1.3345843145660874,
+  "glass_density": 1.4469229508690344,
+  "tg_density_K": 361.7154295951589,
+  "tg_energy_K": 290.92357948560914,
+  "glass_xyz": "sorbitol_glass_150K.xyz"
+}

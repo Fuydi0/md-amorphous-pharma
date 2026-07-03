@@ -1,0 +1,55 @@
+{
+  "phase": 2,
+  "cif": "structures/paracetamol_form1_COD2007205.cif",
+  "seed": 1234,
+  "model": "medium",
+  "dtype": "float32",
+  "temperature_K": 300.0,
+  "pressure_bar": 1.0,
+  "init_temp_factor": 2.0,
+  "timestep_fs": 1.0,
+  "nvt_steps": 3000,
+  "npt_steps": 5000,
+  "supercell_reps": [
+    2,
+    2,
+    1
+  ],
+  "n_atoms": 320,
+  "unit_cell_report": {
+    "formula": "C32H36N4O8",
+    "n_atoms": 80,
+    "a": 7.0939,
+    "b": 9.2625,
+    "c": 11.657,
+    "alpha": 90.0,
+    "beta": 97.672,
+    "gamma": 90.0,
+    "volume_A3": 759.093,
+    "density_g_cm3": 1.3227
+  },
+  "single_point_eV": -224561.0625,
+  "single_point_fmax": 7.864075183868408,
+  "nvt_T_mean_std": [
+    289.8297782073419,
+    11.133200194348206
+  ],
+  "npt_T_mean_std": [
+    300.5446022627379,
+    8.394250727212768
+  ],
+  "npt_pressure_mean_std": [
+    -4522.0442747116085,
+    3726.8391579519966
+  ],
+  "cif_density_g_cm3": 1.3227,
+  "npt_density_mean_std": [
+    1.3362791332400914,
+    0.001709480120974565
+  ],
+  "final_density_g_cm3": 1.336835876846146,
+  "density_change_pct": 1.0687137556623514,
+  "ms_per_step_nvt": 55.430983742,
+  "ms_per_step_npt": 112.4035148454,
+  "stable": true
+}

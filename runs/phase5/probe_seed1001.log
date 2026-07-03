@@ -1,0 +1,62 @@
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Failed to get GPU information from pynvml: Not Supported. Using default values for NVIDIA GeForce RTX 4080 SUPER.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/src/mdtools/md.py:46: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=temperature_K)
+
+Phase 5 DEEPENING SONDE — single long hold under pressure
+==============================================================
+  seed=1001  glass=sorbitol_glass_seed1001.xyz  P=0.8 GPa  T_hold=350.0 K
+  checkpoints (ps hold): [0.0, 50.0, 100.0, 150.0, 200.0]  micro-sample 6.0 ps / 2.0 ps
+  MACE-OFF medium 5A  cueq=True  (MD float32, e_IS float64)
+GPU information: NVIDIA RTX A6000, 8, 6, 45, 84, 300, 2100
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+
+[1] equilibrate 5.0 ps @ P=0, 350.0 K ...
+[2] compress P=0 -> 0.8 GPa over 10.0 ps ...
+[3] hold @ 0.8 GPa, sampling e_IS at checkpoints ...
+    t_hold=    0 ps  rho=1.5339  e_IS=-721015.69+/-0.18 meV/atom  conv_all=True
+    t_hold=   50 ps  rho=1.5641  e_IS=-721017.55+/-0.05 meV/atom  conv_all=True
+    t_hold=  100 ps  rho=1.5573  e_IS=-721017.97+/-0.18 meV/atom  conv_all=True
+    t_hold=  150 ps  rho=1.5478  e_IS=-721018.00+/-0.04 meV/atom  conv_all=True
+    t_hold=  200 ps  rho=1.5513  e_IS=-721018.03+/-0.05 meV/atom  conv_all=True
+
+==============================================================
+DEEPENING CURVE (relative to first checkpoint):
+  e_IS(rho) slope -0.0183 eV/(g/cm3)  (R2 0.11, n 15)
+   t_hold     d_rho     d_e_IS     excess
+        0   +0.0000     +0.00m     +0.00m
+       50   +0.0303     -1.86m     -1.30m
+      100   +0.0235     -2.28m     -1.85m
+      150   +0.0139     -2.31m     -2.05m
+      200   +0.0174     -2.34m     -2.02m
+  wall 258.1 min  (cueq=True)
+  saved -> /mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/runs/phase5/probe_seed1001_p0.8GPa.json
+  figure -> figures/phase5_probe_deepening.png
+==============================================================

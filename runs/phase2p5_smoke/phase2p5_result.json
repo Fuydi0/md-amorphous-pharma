@@ -1,0 +1,37 @@
+{
+  "phase": 2.5,
+  "barostat": "IsotropicMTKNPT",
+  "seed": 1234,
+  "model": "medium",
+  "dtype": "float32",
+  "temperature_K": 300.0,
+  "pressure_bar": 1.0,
+  "nvt_steps": 20,
+  "npt_steps": 20,
+  "n_atoms": 320,
+  "supercell_reps": [
+    2,
+    2,
+    1
+  ],
+  "T_mean_std": [
+    294.95220531485404,
+    12.744869098418604
+  ],
+  "pressure_mean_std": [
+    1884.5249869001648,
+    3053.9047364604176
+  ],
+  "density_mean_std": [
+    1.3230655735108483,
+    0.00022071673722967589
+  ],
+  "final_density_g_cm3": 1.323286290248078,
+  "mace_0K_density": 1.3225,
+  "cif_density_150K": 1.3227,
+  "expt_density_300K": 1.293,
+  "berendsen_density_300K": 1.3362791332400914,
+  "ms_per_step": 58.353164000000035,
+  "expands_vs_0K": false,
+  "verdict": "MTK STILL densifies vs the 0 K minimum: the anomalous thermal densification is a MACE model property, not a barostat artifact."
+}

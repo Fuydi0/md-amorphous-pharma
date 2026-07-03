@@ -1,0 +1,52 @@
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+
+Phase 5 SMOKE TEST — paired pressure treatment
+============================================================
+  seed=1001  glass=sorbitol_glass_seed1001.xyz
+  P_treat=0.8 GPa (8000 bar)  T_hold=350.0 K  T_analysis=150.0 K  dt=0.5 fs
+  MACE-OFF medium 5A  MD dtype=float32  cueq=False  (e_IS: float64)
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+
+[1] pre-fork equilibration 2.0 ps @ P=0, 350.0 K ...
+    density at fork = 1.4347 g/cm3
+
+[2] TREATED: compress->hold->decompress->reequil (1.0/2.0/1.0/2.0 ps) ...
+    density under load = 1.5387 (P_meas=7916 bar);  retained @P=0 = 1.4599
+
+[3] REFERENCE: hold 6.0 ps @ P=0, 350.0 K (matched) ...
+    reference density @P=0 = 1.4413
+
+[4] cool both to 150.0 K and sample (every 1.0 ps over 3.0 ps) ...
+
+[5] observables (CPU) + e_IS ensemble (float64/MACE) ...
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+    e_IS convergence: treated all=True (fmax ['9.9e-04', '8.6e-04', '9.4e-04']), reference all=True
+
+============================================================
+PAIRED RESULT (treated - reference), reduced strain:
+  retained densification  +1.66%  (rho_t 1.4987 / rho_r 1.4741)
+  Delta e_IS              +0.55 meV/atom
+  Delta cavity fraction   -0.00031
+  Delta voronoi std       -0.915 A3
+  Delta H-bonds/mol       -0.250
+  Delta q6                +0.0072
+  Delta COM coordination  +0.333
+
+Control #1 (over-densification drift):
+  reference self-drift +0.0066 g/cm3, treated effect +0.0186, ratio 2.82, trustworthy=True
+Control #2 (e_IS vs density):
+  e_IS(rho) slope 0.0183 eV/(g/cm3) (R2 0.71, n 6); Delta e_IS total +0.55, density-explained +0.45, EXCESS +0.10 meV/atom
+
+  (smoke: 1 pair, short holds — plumbing + smell test only, NOT a result)
+  wall 79.8 min
+  saved -> /mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/runs/phase5/smoke_seed1001_p0.8GPa.json
+============================================================

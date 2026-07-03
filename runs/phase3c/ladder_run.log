@@ -1,0 +1,47 @@
+=== Environment ===
+  python                : 3.11.15
+  platform              : Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+  torch                 : 2.12.1+cu130
+  torch_cuda_build      : 13.0
+  cuda_available        : True
+  gpu_name              : NVIDIA GeForce RTX 4080 SUPER
+  gpu_total_gb          : 15.99
+  gpu_free_gb           : 14.68
+  gpu_compute_capability: 8.9
+
+Ladder rates (K/ps): [200.0, 100.0, 50.0, 20.0, 10.0, 5.0]
+Extrapolation target: 10.0 K/min = 1.667e-13 K/ps
+Reference experimental Tg: 270 K
+
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+=== r200: quench 500->150 K @ 200 K/ps (36 plateaus x 100 steps, rho0=1.3409) ===
+    Tg(energy)=453 K  Tg(density)=420 K  glass_rho=1.4086  (513 s wall)
+=== r100: quench 500->150 K @ 100 K/ps (36 plateaus x 200 steps, rho0=1.3409) ===
+    Tg(energy)=471 K  Tg(density)=450 K  glass_rho=1.4320  (1030 s wall)
+=== r50: quench 500->150 K @ 50 K/ps (36 plateaus x 400 steps, rho0=1.3409) ===
+    Tg(energy)=972 K  Tg(density)=292 K  glass_rho=1.4568  (2113 s wall)
+=== r20: quench 500->150 K @ 20 K/ps (36 plateaus x 1000 steps, rho0=1.3409) ===
+    Tg(energy)=404 K  Tg(density)=404 K  glass_rho=1.4895  (6226 s wall)
+=== r10: quench 500->150 K @ 10 K/ps (36 plateaus x 2000 steps, rho0=1.3409) ===
+    Tg(energy)=380 K  Tg(density)=357 K  glass_rho=1.4721  (11334 s wall)
+=== r5: quench 500->150 K @ 5 K/ps (36 plateaus x 4000 steps, rho0=1.3409) ===
+    Tg(energy)=375 K  Tg(density)=324 K  glass_rho=1.5397  (50109 s wall)
+
+=== Tg(rate) extrapolation ===
+  ENERGY-Tg slope : 118.6 K/decade (R^2=0.099)  [robust]
+  VFT extrapolation -> 185 K (T0=125 K; resid -85 K vs expt 270 K)  [estimate]
+  linear extrapolation -> -1184 K  [illustrative only: linear must saturate over this range]
+  DENSITY-Tg: slope 53.9 K/decade (noisier; over-density bias)
+
+Plot -> figures/phase3c_sorbitol_tg_vs_rate.png
+Plot -> figures/phase3c_sorbitol_energy_curves.png
+
+Ladder saved -> runs/phase3c/sorbitol_ladder.json (+ per-rate CSV/traj/xyz)
+Phase 3c OK. Re-fit/replot offline with scripts/phase3d_fit_tg_rate.py.

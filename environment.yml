@@ -1,0 +1,19 @@
+# Conda environment for the MD amorphous-solids lab.
+#
+# This file pins ONLY the conda-level base (Python + pip). The GPU packages
+# (PyTorch, mace-torch, ase) are installed by `scripts/setup_wsl.sh`, NOT here,
+# because PyTorch must come from the CUDA 13.0 wheel index
+# (https://download.pytorch.org/whl/cu130) which does not compose cleanly with
+# PyPI inside a single environment.yml pip block. Keeping them separate avoids
+# the classic "pip silently installed the CPU-only torch wheel" trap.
+#
+# Usage (inside WSL2 Ubuntu):
+#   conda env create -f environment.yml
+#   conda activate md
+#   bash scripts/setup_wsl.sh        # installs torch (cu130) + mace-torch + ase
+name: md
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip

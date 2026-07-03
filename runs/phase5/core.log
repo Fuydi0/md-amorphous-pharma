@@ -1,0 +1,90 @@
+=== phase5_core launch 2026-07-03T11:31:24Z ===
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Failed to get GPU information from pynvml: Not Supported. Using default values for NVIDIA GeForce RTX 4080 SUPER.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/calculators/mace.py:226: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/timoc/miniforge3/envs/md/lib/python3.11/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+Phase 5 CORE — paired pressure treatment
+============================================================
+  seeds=[1001, 1002, 1003, 1004]  P=0.8 GPa  T_hold=350.0 K  cueq=True  [PRODUCTION]
+  MACE-OFF medium 5A (MD float32, e_IS float64), fmax<=0.001, checkpoint every 20.0 ps
+GPU information: NVIDIA RTX A6000, 8, 6, 45, 84, 300, 2100
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using MACE-OFF23 MODEL for MACECalculator with /home/timoc/.cache/mace/MACE-OFF23_medium.model
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+
+=== seed 1001 === (resume at segment 0/42, ps_done 0.0)
+/mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/src/mdtools/md.py:46: DeprecationWarning: Use thermalize_momenta
+  MaxwellBoltzmannDistribution(atoms, temperature_K=temperature_K)
+  seg  1/42 done [   parent       1bar   350K  20.0ps] rho_fork
+  seg  2/42 done [  treated     801bar   350K   1.0ps] treated
+  seg  3/42 done [  treated    1601bar   350K   1.0ps] treated
+  seg  4/42 done [  treated    2401bar   350K   1.0ps] treated
+  seg  5/42 done [  treated    3201bar   350K   1.0ps] treated
+  seg  6/42 done [  treated    4000bar   350K   1.0ps] treated
+  seg  7/42 done [  treated    4800bar   350K   1.0ps] treated
+  seg  8/42 done [  treated    5600bar   350K   1.0ps] treated
+  seg  9/42 done [  treated    6400bar   350K   1.0ps] treated
+  seg 10/42 done [  treated    7200bar   350K   1.0ps] treated
+  seg 11/42 done [  treated    8000bar   350K   1.0ps] treated
+  seg 12/42 done [  treated    8000bar   350K 150.0ps] rho_load
+  seg 13/42 done [  treated    7200bar   350K   1.0ps] treated
+  seg 14/42 done [  treated    6400bar   350K   1.0ps] treated
+  seg 15/42 done [  treated    5600bar   350K   1.0ps] treated
+  seg 16/42 done [  treated    4800bar   350K   1.0ps] treated
+  seg 17/42 done [  treated    4000bar   350K   1.0ps] treated
+  seg 18/42 done [  treated    3201bar   350K   1.0ps] treated
+  seg 19/42 done [  treated    2401bar   350K   1.0ps] treated
+  seg 20/42 done [  treated    1601bar   350K   1.0ps] treated
+  seg 21/42 done [  treated     801bar   350K   1.0ps] treated
+  seg 22/42 done [  treated       1bar   350K   1.0ps] treated
+  seg 23/42 done [  treated       1bar   350K  20.0ps] rho_treated_p0
+  seg 24/42 done [  treated       1bar   325K   1.9ps] treated
+  seg 25/42 done [  treated       1bar   300K   1.9ps] treated
+  seg 26/42 done [  treated       1bar   275K   1.9ps] treated
+  seg 27/42 done [  treated       1bar   250K   1.9ps] treated
+  seg 28/42 done [  treated       1bar   225K   1.9ps] treated
+  seg 29/42 done [  treated       1bar   200K   1.9ps] treated
+  seg 30/42 done [  treated       1bar   175K   1.9ps] treated
+  seg 31/42 done [  treated       1bar   150K   1.9ps] treated
+  seg 32/42 done [  treated       1bar   150K  25.0ps] sample
+  seg 33/42 done [reference       1bar   350K 190.0ps] rho_ref_p0
+<frozen _collections_abc>:774: ResourceWarning: unclosed file <_io.BufferedWriter name='/mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/runs/phase5/core_seed1001_treated_sample.traj'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  seg 34/42 done [reference       1bar   325K   1.9ps] reference
+  seg 35/42 done [reference       1bar   300K   1.9ps] reference
+  seg 36/42 done [reference       1bar   275K   1.9ps] reference
+  seg 37/42 done [reference       1bar   250K   1.9ps] reference
+  seg 38/42 done [reference       1bar   225K   1.9ps] reference
+  seg 39/42 done [reference       1bar   200K   1.9ps] reference
+  seg 40/42 done [reference       1bar   175K   1.9ps] reference
+  seg 41/42 done [reference       1bar   150K   1.9ps] reference
+  seg 42/42 done [reference       1bar   150K  25.0ps] sample
+  seed 1001: computing observables + e_IS ...
+  seed 1001: DONE -> core_seed1001_p0.8GPa.json
+
+=== seed 1002 === (resume at segment 0/42, ps_done 0.0)
+<frozen _collections_abc>:774: ResourceWarning: unclosed file <_io.BufferedWriter name='/mnt/c/Users/timoc/Documents/MD of Amorphous Pharmaceutical Solids/runs/phase5/core_seed1001_reference_sample.traj'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback

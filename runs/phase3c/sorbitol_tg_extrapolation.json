@@ -1,0 +1,101 @@
+{
+  "phase": "3d",
+  "name": "sorbitol",
+  "source_ladder": "runs/phase3c/sorbitol_ladder.json",
+  "tg_exp_K": 270.0,
+  "rate_exp_K_min": 10.0,
+  "rate_exp_K_per_ps": 1.6666666666666665e-13,
+  "contrast": 0.1,
+  "min_plateau_ps": 0.3,
+  "headline_observable": "energy",
+  "per_rate": [
+    {
+      "rate_K_per_ps": 200.0,
+      "tag": "r200",
+      "plateau_ps": 0.05,
+      "tg_energy_K": 452.8923274674444,
+      "tg_density_K": 419.6005606960198,
+      "under_equilibrated": true
+    },
+    {
+      "rate_K_per_ps": 100.0,
+      "tag": "r100",
+      "plateau_ps": 0.1,
+      "tg_energy_K": 470.57016563043163,
+      "tg_density_K": 449.6075129208724,
+      "under_equilibrated": true
+    },
+    {
+      "rate_K_per_ps": 50.0,
+      "tag": "r50",
+      "plateau_ps": 0.2,
+      "tg_energy_K": 191.85024882704062,
+      "tg_density_K": 291.5457404543027,
+      "under_equilibrated": true
+    },
+    {
+      "rate_K_per_ps": 20.0,
+      "tag": "r20",
+      "plateau_ps": 0.5,
+      "tg_energy_K": 404.4215670255067,
+      "tg_density_K": 404.15022470146357,
+      "under_equilibrated": false
+    },
+    {
+      "rate_K_per_ps": 10.0,
+      "tag": "r10",
+      "plateau_ps": 1.0,
+      "tg_energy_K": 380.16690366747923,
+      "tg_density_K": 356.56792522295916,
+      "under_equilibrated": false
+    },
+    {
+      "rate_K_per_ps": 5.0,
+      "tag": "r5",
+      "plateau_ps": 2.0,
+      "tg_energy_K": 374.5208141336644,
+      "tg_density_K": 324.42786526109677,
+      "under_equilibrated": false
+    }
+  ],
+  "analysis_energy": {
+    "n_rates": 3,
+    "rate_exp_K_per_ps": 1.6666666666666665e-13,
+    "linear_fit": {
+      "intercept_K": 336.70568606403515,
+      "slope_K_per_decade": 49.66407554484812,
+      "r2": 0.8856577802166057
+    },
+    "vft_fit": {
+      "T0_K": 365.6226505276544,
+      "B_K": 16.0063871513323,
+      "lnK": 3.406558066834639,
+      "rmse_K": 0.09757376558295601
+    },
+    "tg_extrap_linear_K": -297.90938295851356,
+    "tg_extrap_vft_K": 366.11021402447074,
+    "tg_exp_K": 270.0,
+    "resid_linear_K": -567.9093829585136,
+    "resid_vft_K": 96.11021402447074
+  },
+  "analysis_density": {
+    "n_rates": 3,
+    "rate_exp_K_per_ps": 1.6666666666666665e-13,
+    "linear_fit": {
+      "intercept_K": 229.2993655873414,
+      "slope_K_per_decade": 132.41597280783145,
+      "r2": 0.9876478895336895
+    },
+    "vft_fit": {
+      "T0_K": 158.3978151776243,
+      "B_K": 709.5120844541105,
+      "lnK": 5.882856823552146,
+      "rmse_K": 0.001951320287916528
+    },
+    "tg_extrap_linear_K": -1462.7319629178164,
+    "tg_extrap_vft_K": 178.4940982794016,
+    "tg_exp_K": 270.0,
+    "resid_linear_K": -1732.7319629178164,
+    "resid_vft_K": -91.50590172059839
+  }
+}

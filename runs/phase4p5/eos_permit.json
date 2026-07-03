@@ -1,0 +1,200 @@
+{
+  "model_rcut_A": 5.0,
+  "supercell_rep": [
+    2,
+    2,
+    1
+  ],
+  "n_atoms": 320,
+  "n_cells": 4,
+  "perp_widths_A": [
+    14.06,
+    18.52,
+    11.55
+  ],
+  "V0_A3": 2817.9748058621262,
+  "V0_per_cell_A3": 704.4937014655316,
+  "fit_birch_murnaghan": {
+    "model": "birchmurnaghan",
+    "E0_eV": -224612.37474111287,
+    "V0_A3": 2811.6614638923343,
+    "B0_GPa": 11.589323192164509,
+    "B0_prime": 8.374569258055052,
+    "rmse_eV": 0.011251735114262215
+  },
+  "fit_vinet": {
+    "model": "vinet",
+    "E0_eV": -224612.37539737622,
+    "V0_A3": 2811.777941435229,
+    "B0_GPa": 11.654904563420791,
+    "B0_prime": 8.061009378436715,
+    "rmse_eV": 0.011438272576478446
+  },
+  "B0_stress_route_GPa": 12.305937325246672,
+  "reference": {
+    "B0_GPa": 11.6,
+    "band": [
+      10.0,
+      12.0
+    ],
+    "pass_band": [
+      9.3,
+      13.9
+    ],
+    "clean_band": [
+      10.4,
+      12.8
+    ],
+    "B0p_ref": 7.0
+  },
+  "signed_residual": {
+    "residual_GPa": [
+      0.05108223920001764,
+      0.0999265673244194,
+      0.15600097037021632,
+      0.11753912663483357,
+      0.02785196100422449,
+      -0.04050735603306105,
+      0.03496827985645615,
+      0.025444409625142602,
+      0.011985231186114137,
+      0.0073687714282613115
+    ],
+    "max_abs_residual_GPa": 0.15600097037021632,
+    "crosses_zero_interior": false,
+    "compression_branch_flips": false,
+    "expansion_branch_flips": false,
+    "B0p_ref_used": 7.0
+  },
+  "convex": true,
+  "monitors": {
+    "max_force_eV_A": 0.0010032971010810665,
+    "min_contact_A": 0.9792695201349625,
+    "all_converged": true
+  },
+  "p_range_GPa": [
+    -0.4081884391969028,
+    2.5923727227562154
+  ],
+  "checks": {
+    "B0_in_pass_band": true,
+    "BM_Vinet_agree_5pct": true,
+    "energy_stress_B0_agree_5pct": false,
+    "residual_no_zero_crossing": true,
+    "V0_within_5pct_of_ref": false,
+    "EV_convex": true,
+    "all_points_converged": true,
+    "min_contact_ok": true,
+    "max_force_converged": true
+  },
+  "passed": false,
+  "clean_pass": false,
+  "thermal_softening_flag": false,
+  "quantitative_pressure_ceiling_GPa": 0.0,
+  "curve": [
+    {
+      "strain": 0.87,
+      "E_eV": -224609.85612495552,
+      "V_A3": 2451.638125812952,
+      "P_GPa": 2.5923727227562154,
+      "fmax_eV_A": 0.0008532710032071866,
+      "min_contact_A": 0.9937357495916256,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.885,
+      "E_eV": -224610.48613322226,
+      "V_A3": 2493.9077645916614,
+      "P_GPa": 2.199825634783758,
+      "fmax_eV_A": 0.0010032971010810665,
+      "min_contact_A": 0.9908279130608143,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.9,
+      "E_eV": -224611.02206586255,
+      "V_A3": 2536.177395879661,
+      "P_GPa": 1.8618666950402665,
+      "fmax_eV_A": 0.0008552058493705285,
+      "min_contact_A": 0.9881941886191862,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.92,
+      "E_eV": -224611.58980666357,
+      "V_A3": 2592.536871139166,
+      "P_GPa": 1.363174076021463,
+      "fmax_eV_A": 0.0009472131170629675,
+      "min_contact_A": 0.9855258076941356,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.94,
+      "E_eV": -224611.98243337043,
+      "V_A3": 2648.896346915243,
+      "P_GPa": 0.8783830398571534,
+      "fmax_eV_A": 0.000939675656793628,
+      "min_contact_A": 0.9834938529664607,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.96,
+      "E_eV": -224612.21715074708,
+      "V_A3": 2705.255923491069,
+      "P_GPa": 0.47125775854190294,
+      "fmax_eV_A": 0.000877958327223487,
+      "min_contact_A": 0.9818120640085549,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 0.98,
+      "E_eV": -224612.32477389244,
+      "V_A3": 2761.6153514052367,
+      "P_GPa": 0.2567751938555478,
+      "fmax_eV_A": 0.0006248252905456667,
+      "min_contact_A": 0.981789901547653,
+      "converged": true,
+      "branch": "compress"
+    },
+    {
+      "strain": 1.0,
+      "E_eV": -224612.3692180897,
+      "V_A3": 2817.9748058621262,
+      "P_GPa": -0.000369664135819886,
+      "fmax_eV_A": 0.0008712233582899448,
+      "min_contact_A": 0.9810838406926501,
+      "converged": true,
+      "branch": "ref"
+    },
+    {
+      "strain": 1.02,
+      "E_eV": -224612.3294053982,
+      "V_A3": 2874.3343359893693,
+      "P_GPa": -0.2246821642693554,
+      "fmax_eV_A": 0.0008652913183642631,
+      "min_contact_A": 0.9802201458508683,
+      "converged": true,
+      "branch": "expand"
+    },
+    {
+      "strain": 1.04,
+      "E_eV": -224612.21810360483,
+      "V_A3": 2930.693837789731,
+      "P_GPa": -0.4081884391969028,
+      "fmax_eV_A": 0.000970051986508827,
+      "min_contact_A": 0.9792695201349625,
+      "converged": true,
+      "branch": "expand"
+    }
+  ],
+  "log": [
+    "P=0 relax: conv=True steps=533 V0=2818.0 (per-cell 704.5, ref 759.1, -7.2%)"
+  ],
+  "note": "5A permit FAILS: B0 excellent (11.6 GPa) but V0 -7.2% (over-densification, 5A cutoff). Residual-crossing flag in the first write was a false positive (sub-0.1 GPa numerical wiggle), fixed in eos.py. Pre-registered fix: 6A MACE-OFF variant on 2x2x2."
+}

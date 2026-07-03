@@ -1,0 +1,27 @@
+{
+  "phase": "3a",
+  "name": "sorbitol",
+  "smiles": "OCC(O)C(O)C(O)C(O)CO",
+  "n_molecules": 16,
+  "n_atoms": 416,
+  "init_density_packing": 1.15,
+  "melt_temp_K": 500.0,
+  "timestep_fs": 0.5,
+  "nvt_steps": 4000,
+  "npt_steps": 8000,
+  "model": "medium",
+  "dtype": "float32",
+  "seed": 1234,
+  "liquid_T_mean_std": [
+    498.01100930095214,
+    15.758291600786968
+  ],
+  "liquid_density_mean_std": [
+    1.2691072559198657,
+    0.0238120862288512
+  ],
+  "final_density_g_cm3": 1.3133565187111007,
+  "box_A": 16.14547979100186,
+  "ms_per_step_npt": 146.13199577087502,
+  "liquid_xyz": "sorbitol_liquid_500K.xyz"
+}

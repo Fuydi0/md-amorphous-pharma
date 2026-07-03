@@ -1,0 +1,24 @@
+{
+  "phase": 0,
+  "seed": 1234,
+  "model": "medium",
+  "device": "cuda",
+  "dtype": "float32",
+  "molecule": "H2O",
+  "n_atoms": 3,
+  "energy_eV": -2081.116455078125,
+  "max_force_eV_per_A": 0.6474883556365967,
+  "load_seconds": 2.315,
+  "inference_seconds": 0.8369,
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "torch": "2.12.1+cu130",
+    "torch_cuda_build": "13.0",
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "gpu_total_gb": 15.99,
+    "gpu_free_gb": 14.68,
+    "gpu_compute_capability": "8.9"
+  }
+}

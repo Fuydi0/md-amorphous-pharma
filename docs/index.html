@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas des verdicts — MD des solides pharmaceutiques amorphes</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a22; --panel2:#1e222c; --line:#2a2f3a;
+    --txt:#e7e9ee; --muted:#9aa3b2; --mono:#cdd6f4;
+    --conf:#2ecc71; --ref:#e74c3c; --nua:#f1a933; --accent:#5b8def;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header h1{margin:0 0 6px;font-size:1.7rem;letter-spacing:.2px}
+  header p{margin:0 0 18px;color:var(--muted);max-width:70ch}
+  .counts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;
+        background:var(--panel);display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .dot.conf{background:var(--conf)} .dot.ref{background:var(--ref)} .dot.nua{background:var(--nua)}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+  input[type=search]{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);
+        color:var(--txt);border-radius:10px;padding:10px 12px;font-size:.95rem}
+  .btns{display:flex;gap:6px;flex-wrap:wrap}
+  .btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);
+       border-radius:8px;padding:7px 12px;font-size:.85rem;cursor:pointer}
+  .btn.active{color:#fff;border-color:var(--accent);background:#20304f}
+  .btn.v-conf.active{border-color:var(--conf);background:#12331f;color:#c8f7d8}
+  .btn.v-ref.active{border-color:var(--ref);background:#3a1512;color:#f9cfc9}
+  .btn.v-nua.active{border-color:var(--nua);background:#3a2a10;color:#f7e2b8}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 15px;
+        cursor:pointer;transition:border-color .15s,transform .05s}
+  .card:hover{border-color:#3b455a}
+  .card.open{border-color:var(--accent)}
+  .card .row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .idbadge{font-weight:700;font-size:.8rem;color:var(--mono);background:var(--panel2);
+           border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  .vbadge{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;
+          border-radius:6px;padding:3px 8px}
+  .vbadge.conf{background:#12331f;color:var(--conf);border:1px solid #1e5b36}
+  .vbadge.ref{background:#3a1512;color:var(--ref);border:1px solid #6e2820}
+  .vbadge.nua{background:#3a2a10;color:var(--nua);border:1px solid #6e551d}
+  .phase{margin-left:auto;font-size:.75rem;color:var(--muted);background:var(--panel2);
+         border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  .claim{font-weight:600;margin:0 0 8px;font-size:.98rem}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;
+       color:var(--mono);background:var(--panel2);border-radius:6px;padding:6px 9px}
+  .evidence{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:none}
+  .card.open .evidence{display:block}
+  .evidence p{margin:0 0 10px;color:#c7cddb;font-size:.9rem}
+  .evidence img{max-width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .links a{font-size:.8rem;color:var(--accent);text-decoration:none;border:1px solid var(--line);
+           border-radius:6px;padding:4px 9px}
+  .links a:hover{border-color:var(--accent)}
+  .empty{color:var(--muted);padding:30px 0;text-align:center}
+  footer{margin-top:34px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Atlas des verdicts</h1>
+    <p>Les 21 hypothèses du projet <em>MD des solides pharmaceutiques amorphes</em>, chacune posée
+       puis tranchée. Un tiers d'entre elles sont <strong>réfutées</strong> — c'est le point : la
+       science honnête se lit d'un coup d'œil. Clique une carte pour voir la preuve.</p>
+  </header>
+
+  <div class="counts">
+    <span class="pill"><span class="dot conf"></span>11 confirmées</span>
+    <span class="pill"><span class="dot ref"></span>8 réfutées</span>
+    <span class="pill"><span class="dot nua"></span>2 nuancées</span>
+  </div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Rechercher (énoncé, chiffre, raisonnement…)">
+    <div class="btns" id="verdictBtns">
+      <button class="btn active" data-verdict="all">Tous</button>
+      <button class="btn v-conf" data-verdict="confirmée">Confirmées</button>
+      <button class="btn v-ref" data-verdict="réfutée">Réfutées</button>
+      <button class="btn v-nua" data-verdict="nuancée">Nuancées</button>
+    </div>
+  </div>
+  <div class="btns" id="phaseBtns" style="margin-bottom:18px"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">Aucune hypothèse ne correspond au filtre.</div>
+
+  <footer>
+    Généré depuis <code>docs/hypotheses.json</code> par <code>analysis/build_atlas.py</code>
+    (chaque verdict est vérifié : sa figure et son JSON existent). 21 hypothèses —
+    voir le <a href="../CAHIER_DE_LABORATOIRE.md">cahier de laboratoire</a>.
+  </footer>
+</div>
+
+<script>
+const DATA = {"meta": {"title": "Atlas des verdicts", "subtitle": "Les 21 hypothèses du projet MD des solides pharmaceutiques amorphes, posées puis tranchées.", "verdict_labels": {"confirmée": "Confirmée", "réfutée": "Réfutée", "nuancée": "Nuancée"}}, "hypotheses": [{"id": "H1", "phase": "0", "verdict": "confirmée", "claim": "La chaîne PyTorch → MACE-OFF → GPU tourne de bout en bout.", "number": "E(H₂O) = −2081,12 eV sur RTX 4080", "reasoning": "Énergie + forces calculées sur GPU, CUDA visible depuis WSL2 — tout le chaînage logiciel est validé.", "figure": null, "json": "runs/phase0/phase0_result.json"}, {"id": "H2", "phase": "1", "verdict": "confirmée", "claim": "MACE-OFF relaxe une molécule pharma vers une géométrie correcte.", "number": "paracétamol : liaisons à ±0,017 Å des références", "reasoning": "Depuis une conformation RDKit grossière, la minimisation BFGS retrouve des longueurs de liaison réalistes.", "figure": null, "json": "runs/phase1/paracetamol_phase1_result.json"}, {"id": "H3", "phase": "2", "verdict": "confirmée", "claim": "MACE maintient un cristal moléculaire stable en NVT/NPT.", "number": "paracétamol form I, 320 atomes, stable à 300 K", "reasoning": "Le réseau cristallin reste stable ; première anomalie signalée (densification +1 %) → Phase 2.5.", "figure": "figures/phase2/phase2_paracetamol_TPV.png", "json": "runs/phase2/phase2_result.json"}, {"id": "H4", "phase": "2.5", "verdict": "réfutée", "claim": "La densification anormale de +1 % à 300 K est un artefact du barostat Berendsen.", "number": "barostat rigoureux MTK → même densité 1,343", "reasoning": "Deux barostats de natures différentes donnent la même densité surélevée → c'est une propriété réelle de MACE, pas du barostat.", "figure": "figures/phase2/phase2p5_mtk_density.png", "json": "runs/phase2p5/phase2p5_result.json"}, {"id": "H5", "phase": "4.5", "verdict": "réfutée", "claim": "Le « match statique < 0,1 % » du paracétamol est réel.", "number": "vrai minimum 0 K bien convergé = −7,2 % (sur-dense)", "reasoning": "L'ancien « match » venait d'une relaxation sous-convergée ; au vrai minimum, MACE sur-densifie (cutoff 5 Å).", "figure": "figures/phase4/phase45_fig1_raideur_volume.png", "json": "runs/phase4p5/eos_permit.json"}, {"id": "H6", "phase": "3", "verdict": "confirmée", "claim": "On peut vitrifier le sorbitol par melt-quench sans qu'il cristallise.", "number": "verre ρ = 1,447 g/cm³ @ 150 K, aucune cristallisation", "reasoning": "Fondre à 500 K puis tremper à 40 K/ps densifie continûment jusqu'au verre, sans saut de cristallisation.", "figure": "figures/phase3/phase3b_sorbitol_quench_Tg.png", "json": "runs/phase3/sorbitol_phase3b_result.json"}, {"id": "H7", "phase": "3 / 3.5", "verdict": "nuancée", "claim": "L'énergie-T localise Tg mieux que la densité-T sur petits systèmes.", "number": "vrai en bulk, inversé sur 416 atomes", "reasoning": "L'énergie-T est plus propre en bulk, mais sur 416 atomes la courbe enthalpique est trop bruitée et la densité-T redevient plus stable.", "figure": "figures/phase3/phase3b_sorbitol_quench_Tg.png", "json": null}, {"id": "H8", "phase": "3.5", "verdict": "réfutée", "claim": "L'échelle de vitesse de trempe permet d'extrapoler jusqu'au Tg expérimental.", "number": "VFT énergie 366 K (+96), densité 178 K (−92) ; expt 270 K non épinglé", "reasoning": "Les deux observables extrapolent de part et d'autre du 270 K expérimental sans l'épingler ; l'échec est dominé par le bruit, pas la fenêtre de vitesse.", "figure": "figures/synthese/tg_rate_seedscatter_fused.png", "json": "runs/phase3c/sorbitol_tg_extrapolation.json"}, {"id": "H9", "phase": "3e", "verdict": "confirmée", "claim": "Le bruit ~±100 K sur Tg est réel et intrinsèque (pas un bug).", "number": "8 seeds : énergie-Tg 341 ± 95 K, plage 202–482 K", "reasoning": "Huit trempes identiques sauf la graine RNG dispersent Tg de 202 à 482 K ; la moyenne reste sensée mais un run isolé est ininterprétable.", "figure": "figures/phase3/phase3e_sorbitol_seed_scatter.png", "json": "runs/phase3e/sorbitol_seed_scatter.json"}, {"id": "H10", "phase": "3", "verdict": "confirmée", "claim": "La boîte de 416 atomes est structurellement assez grande.", "number": "g(r) plat à 1 dès ~3 Å (mais insuffisant pour Tg/dynamique)", "reasoning": "Le g(r) retombe à 1 bien avant L/2 → suffisant pour la structure et la thermodynamique ; la dynamique reste sous-dimensionnée.", "figure": "figures/phase3/phase3_rdf_boxsize.png", "json": null}, {"id": "H11", "phase": "3.5 / lit.", "verdict": "réfutée", "claim": "La MD-MLIP sur cette station donne des paramètres dynamiques quantitatifs (Tg, τα, D absolus).", "number": "~5 décades sur 15 ; mur du domaine", "reasoning": "La MD ne couvre que ~5 des ~15 décades de ralentissement ; il faut du HPC + champ de forces classique ou la théorie ECNLE.", "figure": "figures/synthese/capability_frontier.png", "json": null}, {"id": "H12", "phase": "3-study", "verdict": "confirmée", "claim": "MACE capture la thermodynamique de la transition (ΔCp), même s'il rate le Tg absolu.", "number": "ΔCp = 0,89 ± 0,10 J/g/K = valeur expérimentale", "reasoning": "ΔCp est une différence de deux pentes bien échantillonnées → le bruit s'annule, contrairement à l'intersection fragile du Tg.", "figure": "figures/phase3/phase3_study_derived.png", "json": null}, {"id": "H13", "phase": "4.5", "verdict": "réfutée", "claim": "Il faut ajouter la dispersion D3 à MACE-OFF pour la réponse en pression.", "number": "MACE-OFF déjà entraîné sur DFT-D3(BJ) → double comptage", "reasoning": "La dispersion est déjà dans le modèle ; un D3 externe double-compte. Le vrai risque est le cutoff court de 5 Å.", "figure": null, "json": null}, {"id": "H14", "phase": "4.5", "verdict": "confirmée", "claim": "MACE reproduit le module de compressibilité B₀.", "number": "paracétamol B₀ = 11,6 GPa, pile sur la référence", "reasoning": "MACE a la bonne courbure de la courbe E–V (donc le bon B₀) même quand il rate la position du minimum (V₀).", "figure": "figures/phase4/phase4p5_eos_permit.png", "json": "runs/phase4p5/eos_permit.json"}, {"id": "H15", "phase": "4.5", "verdict": "réfutée", "claim": "Le biais de volume V₀ se transfère d'une chimie à l'autre.", "number": "paracétamol −7 % ≠ sorbitol ~1–3 % ; mais B₀ se transfère", "reasoning": "Le biais V₀ absolu ne se transfère pas ; la réponse en pression B₀ oui → on cadre la Phase 5 en déformation réduite.", "figure": "figures/phase4/phase45_fig1_raideur_volume.png", "json": "runs/phase4p5/sorbitol_v0.json"}, {"id": "H16", "phase": "4", "verdict": "confirmée", "claim": "Chaque instrument d'analyse mesure juste (portes « known-answer »).", "number": "20/20 portes vertes (+1 sur GPU)", "reasoning": "Chaque outil retrouve d'abord un nombre connu d'avance ; tant que ce n'est pas tout vert, aucun outil ne sert à une conclusion.", "figure": "figures/phase4/phase4_fig1_validation_scorecard.png", "json": "runs/phase4/validation_report.json"}, {"id": "H17", "phase": "4", "verdict": "confirmée", "claim": "Le sorbitol trempé est réellement amorphe.", "number": "q6 0,32 bas et large, 8/8 amorphes, g(r)→1, S(q) en halos", "reasoning": "Faisceau concordant de discriminateurs structuraux ; le q6 de Steinhardt distingue nettement verre et cristal.", "figure": "figures/phase4/phase4_fig4_steinhardt_discriminator.png", "json": "runs/phase4/characterization.json"}, {"id": "H18", "phase": "4", "verdict": "réfutée", "claim": "La dynamique du verre est mesurable dans la fenêtre MD.", "number": "liquide 500 K ne franchit pas 1/e en 6 ps → D, τα non mesurables", "reasoning": "Même le liquide bien au-dessus de Tg reste piégé en cage ; le verre à 150 K est totalement figé à l'échelle MD.", "figure": "figures/phase4/phase4_fig6_dynamics_frozen.png", "json": "runs/phase4/characterization.json"}, {"id": "H19", "phase": "thèse", "verdict": "réfutée", "claim": "La pression « accélère » la relaxation intrinsèque.", "number": "ΔV > 0, dTg/dP > 0 → elle ralentit le taux", "reasoning": "La pression ralentit le taux intrinsèque ; l'« accélération » du titre est un chemin procédé (atteindre un état inaccessible), pas un taux.", "figure": "figures/phase5/phase5_fig2_protocole_fork.png", "json": null}, {"id": "H20", "phase": "5-smoke", "verdict": "confirmée", "claim": "À T_hold = 350 K, la pression laisse une densification retenue sans faire couler le verre.", "number": "+1,66 % retenu à 150 K / P=0, pas d'écoulement", "reasoning": "Régime plastique confirmé : densification retenue après décompression, ni « trop froid » (élastique nul) ni « trop chaud » (liquide).", "figure": "figures/phase5/phase5_fig3_dense_pas_profond.png", "json": "runs/phase5/smoke_seed1001_p0.8GPa.json"}, {"id": "H21", "phase": "5-probe", "verdict": "nuancée", "claim": "Sous pression, le verre devient « plus dense mais pas plus profond » (Δe_IS ≈ 0).", "number": "renversé : approfondissement réel −2,0 meV/atome, sature ~100–150 ps", "reasoning": "Le smoke se trompait par manque de temps ; à 100–150 ps l'excès densité-corrigé survit (~86 %) → vrai vieillissement, pas densification.", "figure": "figures/phase5/phase5_probe_deepening.png", "json": "runs/phase5/probe_seed1001_p0.8GPa.json"}]};
+const VC = {"confirmée":"conf","réfutée":"ref","nuancée":"nua"};
+let fVerdict = "all", fPhase = "all", fQ = "";
+
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+
+// phase filter buttons
+const phases = ["all", ...Array.from(new Set(DATA.hypotheses.map(h=>h.phase)))];
+const pb = document.getElementById("phaseBtns");
+phases.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.className="btn"+(i===0?" active":""); b.dataset.phase=p;
+  b.textContent = p==="all" ? "Toutes phases" : ("Phase "+p);
+  b.onclick=()=>{fPhase=p; setActive(pb,b); render();};
+  pb.appendChild(b);
+});
+function setActive(container,btn){[...container.children].forEach(c=>c.classList.remove("active"));btn.classList.add("active");}
+
+document.querySelectorAll("#verdictBtns .btn").forEach(b=>{
+  b.onclick=()=>{fVerdict=b.dataset.verdict; setActive(document.getElementById("verdictBtns"),b); render();};
+});
+document.getElementById("q").addEventListener("input",e=>{fQ=e.target.value.toLowerCase();render();});
+
+function matches(h){
+  if(fVerdict!=="all" && h.verdict!==fVerdict) return false;
+  if(fPhase!=="all" && h.phase!==fPhase) return false;
+  if(fQ){
+    const hay=(h.id+" "+h.claim+" "+h.number+" "+h.reasoning).toLowerCase();
+    if(!hay.includes(fQ)) return false;
+  }
+  return true;
+}
+
+function card(h){
+  const v=VC[h.verdict];
+  const el=document.createElement("div"); el.className="card";
+  const fig = h.figure ? `<p><img loading="lazy" src="../${h.figure}" alt="preuve ${h.id}"></p>` : "";
+  const links=[];
+  if(h.figure) links.push(`<a href="../${h.figure}" target="_blank">figure ↗</a>`);
+  if(h.json) links.push(`<a href="../${h.json}" target="_blank">données JSON ↗</a>`);
+  el.innerHTML=`
+    <div class="row">
+      <span class="idbadge">${h.id}</span>
+      <span class="vbadge ${v}">${h.verdict}</span>
+      <span class="phase">Phase ${h.phase}</span>
+    </div>
+    <p class="claim">${h.claim}</p>
+    <div class="num">${h.number}</div>
+    <div class="evidence">
+      <p>${h.reasoning}</p>
+      ${fig}
+      <div class="links">${links.join("")}</div>
+    </div>`;
+  el.onclick=(e)=>{ if(e.target.tagName==="A") return; el.classList.toggle("open"); };
+  return el;
+}
+
+function render(){
+  grid.innerHTML="";
+  const shown=DATA.hypotheses.filter(matches);
+  shown.forEach(h=>grid.appendChild(card(h)));
+  empty.style.display = shown.length? "none":"block";
+}
+render();
+</script>
+</body>
+</html>
