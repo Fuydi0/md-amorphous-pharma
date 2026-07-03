@@ -12,11 +12,16 @@ constraints, and conventions.
 > hypothesis posed and how it was resolved, phase by phase — the place to start
 > for the reasoning behind the results.
 
+> 🔗 **Atlas des verdicts (en ligne) :**
+> **<https://fuydi0.github.io/md-amorphous-pharma/docs/index.html>** — page
+> interactive des 21 hypothèses. GitHub affiche le `.html` en source brut dans
+> le dépôt ; **ce lien GitHub Pages est la version réellement rendue.**
+
 ## Explorer / Explore
 
 | Livrable | Quoi |
 |---|---|
-| [Atlas des verdicts](docs/index.html) | les 21 hypothèses en page interactive (11 confirmées · 8 réfutées · 2 nuancées) |
+| [Atlas des verdicts](https://fuydi0.github.io/md-amorphous-pharma/docs/index.html) | les 21 hypothèses en page interactive (11 confirmées · 8 réfutées · 2 nuancées) — [source](docs/index.html) |
 | [Table de benchmark](docs/benchmark.md) | MACE-OFF vs expérience vs verdict, valeurs lues des JSON |
 | [RESULTS.md](RESULTS.md) | « papier exécutable » : résultats régénérés depuis les JSON |
 | [Note résultats négatifs](docs/negative_results_note.md) | pourquoi l'extrapolation de Tg échoue, et ce qui survit |
@@ -26,9 +31,10 @@ constraints, and conventions.
 
 Tout se régénère sans GPU : `bash reproduce/run_all.sh cpu-all`.
 
-> **GitHub Pages.** Servir depuis la racine du dépôt (branche `main`, dossier `/`) pour que
-> [`docs/index.html`](docs/index.html) trouve `../figures/…`. Le MP4 n'est pas joué en ligne dans le
-> Markdown (lien seulement) ; les GIF, si.
+> **GitHub Pages.** Le site est **en ligne** : <https://fuydi0.github.io/md-amorphous-pharma/>
+> (Atlas à `/docs/index.html`). Il sert depuis la **racine** du dépôt (branche `main`, dossier `/`)
+> pour que [`docs/index.html`](docs/index.html) trouve `../figures/…`. Le MP4 n'est pas joué en ligne
+> dans le Markdown (lien seulement) ; les GIF, si.
 
 Runs on a single workstation: **RTX 4080 Super (16 GB VRAM)**, Ryzen 9800X3D,
 32 GB RAM. VRAM is the binding constraint — keep systems to a few thousand atoms
